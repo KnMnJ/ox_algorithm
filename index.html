@@ -634,6 +634,11 @@
       font-size: 15px
     }
 
+    .result .explanation {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
     .result .m {
       color: var(--sub);
       font-size: 13px
@@ -2130,7 +2135,7 @@
       if (!f) return;
       const b = $("resBox"); b.className = "result " + (f.correct ? "ok" : "no"); b.replaceChildren();
       b.appendChild(el("h3", "", f.correct ? (f.unsure ? "정답 · 아리까리로 저장" : "정답!") : `오답 · 정답은 ${f.answer}`));
-      if (f.explanation) b.appendChild(el("p", "", f.explanation));
+      if (f.explanation) b.appendChild(el("p", "explanation", f.explanation));
       if (f.note) b.appendChild(el("p", "m", f.note));
       const last = session.index === queue().length - 1;
       $("nextBtn").textContent = !last ? "다음 문제" : session.phase === "main" && session.reviewIds.length
